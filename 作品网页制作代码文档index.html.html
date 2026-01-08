@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国产电影的崛起之路：未来已来，星辰大海</title>
+    <script src="https://fastly.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <style>
+        /* ========== 基础重置与字体 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #16213e 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 背景图效果 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><circle cx="200" cy="200" r="150" fill="%23EE6666" opacity="0.1"/><circle cx="800" cy="300" r="120" fill="%235470C6" opacity="0.1"/><circle cx="400" cy="600" r="100" fill="%23EE6666" opacity="0.1"/><circle cx="700" cy="800" r="80" fill="%235470C6" opacity="0.1"/></svg>') no-repeat center center;
+            background-size: cover;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* 内容区域背景 */
+        .content-wrapper {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            min-height: 100vh;
+        }
+
+        /* ========== 章节导航栏 ========== */
+        .chapter-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 2px solid rgba(238, 102, 102, 0.3);
+        }
+
+        .chapter-nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .chapter-nav a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .chapter-nav a:hover {
+            color: #EE6666;
+            background: rgba(238, 102, 102, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .chapter-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #EE6666, #5470C6);
+            transition: width 0.3s ease;
+        }
+
+        .chapter-nav a:hover::after {
+            width: 80%;
+        }
+
+        /* ========== 视觉Banner ========== */
+        .hero-banner {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(15, 15, 30, 0.9) 0%, rgba(26, 26, 46, 0.9) 50%, rgba(22, 33, 62, 0.9) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><circle cx="200" cy="200" r="3" fill="%23EE6666" opacity="0.8"/><circle cx="800" cy="300" r="2" fill="%235470C6" opacity="0.6"/><circle cx="400" cy="600" r="2.5" fill="%23fff" opacity="0.4"/><circle cx="700" cy="800" r="2" fill="%23EE6666" opacity="0.5"/><circle cx="100" cy="500" r="1.5" fill="%235470C6" opacity="0.6"/></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #EE6666, #fff, #5470C6);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            letter-spacing: 0.1em;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #EE6666;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* ========== 内容区域 ========== */
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ========== 章节标题 ========== */
+        .chapter {
+            margin: 6rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .chapter.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chapter-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .chapter-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #EE6666, #5470C6);
+            border-radius: 2px;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        /* ========== 段落文本 ========== */
+        .paragraph {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            color: #444;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(238, 102, 102, 0.15) 0%, rgba(238, 102, 102, 0.15) 100%);
+            padding: 0 0.3rem;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        .highlight-blue {
+            background: linear-gradient(120deg, rgba(84, 112, 198, 0.15) 0%, rgba(84, 112, 198, 0.15) 100%);
+            padding: 0 0.3rem;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        /* ========== 图表容器 ========== */
+        .chart-container {
+            margin: 4rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .chart-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chart-wrapper {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #EE6666, #5470C6);
+        }
+
+        .chart-wrapper:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .chart {
+            width: 100%;
+            height: 500px;
+        }
+
+        .chart-tall {
+            height: 600px;
+        }
+
+        /* ========== 数据标注 ========== */
+        .data-highlight {
+            display: inline-block;
+            background: linear-gradient(135deg, #EE6666, #5470C6);
+            color: #fff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95em;
+            margin: 0 0.2rem;
+        }
+
+        /* ========== 引用块 ========== */
+        .quote-block {
+            margin: 2rem 0;
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, rgba(238, 102, 102, 0.05), rgba(84, 112, 198, 0.05));
+            border-left: 4px solid #EE6666;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: '"';
+            font-size: 4rem;
+            color: rgba(238, 102, 102, 0.2);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-family: serif;
+        }
+
+        .quote-author {
+            text-align: right;
+            margin-top: 1rem;
+            font-weight: 500;
+            color: #666;
+        }
+
+        /* ========== 终章与关于 ========== */
+        .final-section {
+            margin: 8rem 0;
+            text-align: center;
+        }
+
+        .final-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 2rem;
+        }
+
+        .about-section {
+            background: #fff;
+            border-radius: 16px;
+            padding: 3rem;
+            margin: 4rem 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .about-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(238, 102, 102, 0.05), rgba(84, 112, 198, 0.05));
+        }
+
+        .team-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .data-sources {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+
+        .source-list {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .source-list li {
+            padding: 0.5rem 0;
+            color: #666;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .source-list li::before {
+            content: '•';
+            color: #EE6666;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* ========== 进度指示器 ========== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #EE6666, #5470C6);
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+
+        /* ========== 响应式适配 ========== */
+        @media (max-width: 768px) {
+            .hero-stats {
+                gap: 1.5rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .chart-wrapper {
+                padding: 1rem;
+            }
+            
+            .chart {
+                height: 400px;
+            }
+            
+            .chart-tall {
+                height: 500px;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .chapter-nav-inner {
+                padding: 0 1rem;
+            }
+
+            .chapter-nav a {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 进度条 -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- 章节导航 -->
+    <nav class="chapter-nav">
+        <div class="chapter-nav-inner">
+            <a href="#chapter-intro">序章</a>
+            <a href="#chapter-1">第一章：神话重塑</a>
+            <a href="#chapter-2">第二章：人间烟火</a>
+            <a href="#chapter-3">第三章：情绪破壁</a>
+            <a href="#chapter-4">第四章：世代交棒</a>
+            <a href="#chapter-5">第五章：审美独立</a>
+            <a href="#chapter-final">终章</a>
+        </div>
+    </nav>
+
+    <!-- 视觉Banner -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1 class="hero-title">国产电影的崛起之路</h1>
+            <p class="hero-subtitle">未来已来，星辰大海</p>
+            <div class="hero-stats">
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要内容 -->
+    <main class="content-wrapper">
+        
+        <!-- 序章：洪流改道 -->
+        <section class="chapter" id="chapter-intro">
+            <h2 class="chapter-title">序章：洪流改道</h2>
+            <p class="paragraph">
+                2015年4月，当《速度与激情7》以<span class="data-highlight">24亿人民币</span>的票房席卷中国大地时，很少有人意识到，这将成为一个时代的注脚。那一年，我们的银幕上充斥着好莱坞的超级英雄和飙车家族，国产电影在夹缝中艰难求生，市场份额跌至谷底。观众习惯了仰视大洋彼岸的工业奇观，将"进口片"与"高质量"画上等号。影院里，人们为钢铁侠的英勇欢呼，为速度与激情的刺激惊叹，却鲜有人注意到，我们自己的故事正在悄然积蓄力量。
+            </p>
+            <p class="paragraph">
+                十年弹指一挥间。2025年9月的猫眼数据大屏上，一组跳动的数字让世界瞩目：全年票房突破<span class="data-highlight">518亿元</span>，国产片占比高达<span class="data-highlight">79.7%</span>。《哪吒之魔童闹海》以<span class="data-highlight">154.4亿元</span>的单片成绩，不仅刷新了中国影史纪录，更跻身全球影史票房前五。当这个数字在社交媒体上传播时，无数中国观众心中涌起的是一种难以言喻的自豪感——我们终于可以在自己的银幕上，看到属于自己的故事被精彩讲述。
+            </p>
+            
+            <!-- 图表1 -->
+            <div class="chart-container" id="chart-1">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-box-share"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                数据显示，2025年全国城市院线观影人次达到<span class="data-highlight">12.38亿</span>，同比增长<span class="data-highlight">22.57%</span>。这12.38亿张电影票背后，是12.38亿次文化选择。当观众一次次将票投给《哪吒》《南京照相馆》《浪浪山小妖怪》，他们选择的不仅是一部电影，更是一种文化身份的确认。从2015年的市场低谷到2025年的历史高点，这条上升曲线见证了一个时代的文化觉醒。
+            </p>
+
+            <!-- 图表2 -->
+            <div class="chart-container" id="chart-2">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-radar-15dim"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                2025年的电影市场呈现出一系列令人振奋的里程碑数据：全年总票房<span class="data-highlight">518.32亿元</span>，其中国产片贡献<span class="data-highlight">412.93亿元</span>，占比<span class="data-highlight">79.67%</span>，创下近十年新高；观影人次达到<span class="data-highlight">12.38亿</span>，同比增长<span class="data-highlight">22.57%</span>；年度冠军《哪吒之魔童闹海》以<span class="data-highlight">154.46亿元</span>的单片成绩刷新影史纪录，占比高达<span class="data-highlight">29.8%</span>；票房过10亿的影片达到<span class="data-highlight">8部</span>，其中7部为国产片；银幕总数达到<span class="data-highlight">9.32万块</span>，位居全球第一。
+            </p>
+            <p class="paragraph">
+                短短十年，洋流是如何转向的？这79.7%的含金量究竟在哪里？让我们走进数据背后，探寻这场关乎文化自信与民心所向的深刻变革。
+            </p>
+        </section>
+
+        <!-- 第一章：神话重塑 -->
+        <section class="chapter" id="chapter-1">
+            <h2 class="chapter-title">第一章：神话重塑</h2>
+            <p class="paragraph">
+                2025年春节档，《哪吒之魔童闹海》上映首日，影院里爆发出了久违的掌声。这掌声不仅献给"我命由我不由天"的哪吒，更献给中国电影工业的华丽蜕变。豆瓣评论数据显示，"特效震撼""燃爆了""视觉奇观"等关键词高频出现，超过<span class="data-highlight">89%</span>的观众认为，头部国产动画已接近甚至超过好莱坞水平。这种评价的转变来之不易，它标志着中国观众对国产电影技术实力的认可，也标志着中国电影工业的真正成熟。
+            </p>
+            
+            <!-- 图表3 -->
+            <div class="chart-container" id="chart-3">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-treemap-boxoffice"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                中国电影不再是作坊式生产。从《西游记之大圣归来》到《长安三万里》，再到如今的《哪吒2》，我们见证了国产动画从简单叙述神话故事到输出文化价值、重述神话世界观的跨越。<span class="data-highlight">154亿元</span>的票房不是偶然，而是中国电影工业厚积薄发的必然结果。当观众在银幕上看到哪吒踩着风火轮冲破天际，看到敖丙化身青龙盘旋九天，他们看到的不仅是精彩的故事，更是中国电影工业的技术实力。
+            </p>
+            
+            <!-- 图表4 -->
+            <div class="chart-container" id="chart-4">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-market-trend"></div>
+                </div>
+            </div>
+
+            <div class="quote-block">
+                <p>我们要用世界级的视效，讲述属于东方的神话。</p>
+                <p class="quote-author">—— 《封神第二部：战火西岐》导演 乌尔善</p>
+            </div>
+
+            <p class="paragraph">
+                《哪吒2》的成功，不是对西方叙事模式的拙劣模仿，而是"中国故事+电影工业"的完美融合。当哪吒踩着风火轮冲破天际，当敖丙化身青龙盘旋九天，中国观众看到的不是冷冰冰的技术堆砌，而是血脉中流淌的文化基因被激活。这种文化认同感，是任何进口片都无法替代的情感力量。从《大圣归来》的"我命由我不由天"到《哪吒》的"我命由我不由天"，再到《长安三万里》的"天生我材必有用"，这些植根于中华文化的精神内核，才是吸引观众的根本原因。
+            </p>
+        </section>
+
+        <!-- 第二章：人间烟火 -->
+        <section class="chapter" id="chapter-2">
+            <h2 class="chapter-title">第二章：人间烟火</h2>
+            <p class="paragraph">
+                如果说《哪吒2》代表了国产电影"上天入地"的想象力，那么《南京照相馆》则展现了"落地生根"的现实关怀。这部以<span class="data-highlight">8.8分</span>登顶豆瓣2025年度华语电影榜首的作品，用<span class="data-highlight">30.17亿元</span>的票房证明了现实主义题材的强大生命力。在一个被特效和奇观包围的时代，这样一部讲述普通人故事的电影能够取得如此成功，说明观众对真实生活的关注，对人间烟火的向往。
+            </p>
+            
+            <!-- 图表5 -->
+            <div class="chart-container" id="chart-5">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-genre-radar"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                2025年的中国电影呈现出鲜明的类型多样化特征。从电影类型分布来看，动画、喜剧、剧情、悬疑、动作、科幻、历史、战争等类型都有代表作品，形成了百花齐放的局面。与2015年相比，2025年的类型分布更加均衡，更加多元。动画电影从《大圣归来》到《哪吒2》，实现了质的飞跃；历史电影从《南京照相馆》到《731》，展现了历史的多个侧面；科幻电影从《流浪地球》到《捕风追影》，拓展了国产电影的题材边界。
+            </p>
+
+            <!-- 图表6 -->
+            <div class="chart-container" id="chart-6">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-emotion-matrix"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                从《哪吒2》的"燃"到《南京照相馆》的"泪"，从《浪浪山小妖怪》的"暖"到《捕风追影》的"思"，2025年的中国电影精准捕捉了观众情感需求的多维化。豆瓣评论数据显示，"感动""泪目""治愈""思考"等情感关键词的提及率大幅上升，观众不再满足于简单的感官刺激，而是渴望深度的情感共鸣与思想启迪。
+            </p>
+
+            <!-- 图表7 -->
+            <div class="chart-container" id="chart-7">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-genre-boxplot"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                从不同类型电影的评分分布来看，2025年的国产电影在各个类型上都取得了不错的成绩。动画电影的平均评分为<span class="data-highlight">7.49分</span>，喜剧电影为<span class="data-highlight">6.98分</span>，剧情电影为<span class="data-highlight">7.08分</span>，悬疑电影为<span class="data-highlight">6.94分</span>，动作电影为<span class="data-highlight">7.00分</span>。这些评分虽然还有提升空间，但已经显示出国产电影在各个类型上的整体水平。
+            </p>
+        </section>
+
+        <!-- 第三章：情绪破壁 -->
+        <section class="chapter" id="chapter-3">
+            <h2 class="chapter-title">第三章：情绪破壁</h2>
+            <p class="paragraph">
+                2025年2月，《哪吒之魔童闹海》上映后，抖音平台上<span class="data-highlight">#哪吒二刷#</span>话题的播放量突破<span class="data-highlight">50亿次</span>。这不是偶然现象，而是电影传播方式深刻变革的缩影。短视频平台打通了电影与大众之间的"最后一公里"，让艺术作品的情感能量能够迅速流淌到三四线城市的每一个角落。
+            </p>
+            
+            <!-- 图表8 -->
+            <div class="chart-container" id="chart-8">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-likes-box-scatter"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                数据显示，电影热度与票房之间存在极强的正相关性。以2025年的30部主要电影为样本，抖音点赞量与票房的相关系数高达<span class="data-highlight">0.9372</span>（p&lt;0.0001），这表明社交媒体热度已经成为影响票房的重要因素。当一部电影在抖音上获得大量点赞，当相关话题在微博登上热搜，当朋友圈被观影感受刷屏，这部电影的票房往往不会差。
+            </p>
+
+            <!-- 图表9 -->
+            <div class="chart-container" id="chart-9">
+                <div class="chart-wrapper">
+                    <div class="chart chart-tall" id="chart-box-volume-timeline"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                电影正在成为当代人的"社交货币"。观众走进影院，往往不仅是为了观看一部电影，更是为了参与一场全民级的情感共振。当朋友圈被《南京照相馆》刷屏，当微博热搜被《浪浪山小妖怪》占据，当抖音上满是《哪吒2》的二刷视频，电影已经超越了娱乐产品的属性，成为连接个体与群体的情感纽带。
+            </p>
+        </section>
+
+        <!-- 第四章：世代交棒 -->
+        <section class="chapter" id="chapter-4">
+            <h2 class="chapter-title">第四章：世代交棒</h2>
+            <p class="paragraph">
+                灯塔数据库显示，2025年观影主力军中，<span class="data-highlight">20-29岁观众占比高达48.6%</span>。这批95后、00后观众，正在重塑中国电影的审美版图。与前辈们不同，Z世代不再仰视西方文化，而是选择平视世界。他们选择国产片，不是因为排外，而是因为这些电影更好地契合了他们骨子里的文化基因。
+            </p>
+            
+            <!-- 图表10 -->
+            <div class="chart-container" id="chart-10">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-age-pyramid"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                这种平视视角的形成，与中国综合国力的提升密切相关。当中国成为世界第二大经济体，当中国的高铁、5G、电子商务引领世界，当中国的文化产品在世界范围内受到关注，中国年轻人的文化自信自然就提升了。他们不再需要通过看好莱坞电影来证明自己的"国际化"，不再需要通过追捧外国文化来证明自己的"时尚"。
+            </p>
+
+            <!-- 图表11 -->
+            <div class="chart-container" id="chart-11">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-region-distribution"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                数据显示，近三年三四线城市票房占比持续提升，2025年下沉市场贡献度达到近五年来的最高水平。重庆、长沙、哈尔滨等城市的声量巨大，国产电影真正做到了"下沉"，不再只是精英的消遣，而是成为广大人民群众日常精神生活的一部分。这种下沉不仅是地域的，更是文化的。
+            </p>
+        </section>
+
+        <!-- 第五章：审美独立 -->
+        <section class="chapter" id="chapter-5">
+            <h2 class="chapter-title">第五章：审美独立</h2>
+            <p class="paragraph">
+                2025年的中国电影市场，形成了独特的评价体系：猫眼代表大众共鸣，豆瓣代表艺术探索。这套体系不再唯西方马首是瞻，而是基于中国观众的真实体验。豆瓣2025年度榜单上，《南京照相馆》以<span class="data-highlight">8.8分</span>登顶，《哪吒之魔童闹海》以<span class="data-highlight">8.4分</span>紧随其后，《罗小黑战记2》<span class="data-highlight">8.7分</span>，《浪浪山小妖怪》<span class="data-highlight">8.5分</span>。
+            </p>
+            
+            <!-- 图表12 -->
+            <div class="chart-container" id="chart-12">
+                <div class="chart-wrapper">
+                    <div class="chart chart-tall" id="chart-radar-matrix"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                观众正在用手中的电影票投票，淘汰赚快钱的烂片，倒逼创作者沉下心来搞创作。《南京照相馆》的8.8分不是偶然，《浪浪山小妖怪》的8.5分不是偶然，这些高分背后，是观众审美水平的整体提升。数据显示，2025年五星好评占比超过35%的影片，票房均突破10亿元。
+            </p>
+
+            <!-- 图表13 -->
+            <div class="chart-container" id="chart-13">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-bcg-matrix"></div>
+                </div>
+            </div>
+
+            <div class="quote-block">
+                <p>成熟的观众成就伟大的电影。当市场不再被流量绑架，当口碑能够决定排片，创作者才能真正专注于内容本身。</p>
+            </div>
+        </section>
+
+        <!-- 终章：远航之路 -->
+        <section class="chapter final-section" id="chapter-final">
+            <h2 class="final-title">终章：远航之路</h2>
+            <p class="paragraph">
+                <span class="data-highlight">79.7%</span>的国产片票房占比，证明了中国电影能够服务好14亿人民，这是伟大的成就。但真正的电影强国，不仅要有强大的本土市场，更要用中国的故事，丰富世界电影的版图，为全人类提供东方的视角与情感体验。
+            </p>
+            
+            <!-- 图表14 -->
+            <div class="chart-container" id="chart-14">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-company-network"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                我们强调国产电影的崛起，并非要封闭市场、排斥好莱坞。相反，我们期待在"各美其美，美美与共"的开放格局中，通过良性竞争，推动世界电影艺术的共同繁荣。《疯狂动物城2》在中国取得<span class="data-highlight">40亿元</span>票房，说明优秀的进口片依然受到中国观众的欢迎。国产电影的崛起，不是零和博弈，而是共同成长。
+            </p>
+
+            <!-- 图表15 -->
+            <div class="chart-container" id="chart-15">
+                <div class="chart-wrapper">
+                    <div class="chart" id="chart-2035-progress"></div>
+                </div>
+            </div>
+
+            <p class="paragraph">
+                展望2035年，中国将建成电影强国，中国电影实现高质量发展。电影创作生产能力显著增强，彰显中国精神、中国价值、中国力量、中国美学的精品力作不断涌现，以国产影片为主导的电影市场规模全球领先，电影产业体系和公共服务体系更加完善，中国电影在世界电影格局中的话语权和影响力大幅提升。
+            </p>
+            <p class="paragraph">
+                2025年，中国电影终于"回家"了，回到了人民中间。站在这个坚实的主场之上，下一个十年，我们将自信地扬帆远航，去拥抱更广阔的星辰大海。这不仅是电影的远航，也是文化的远航，更是民族的远航。当中国电影能够在世界范围内讲述中国故事，传播中国声音，展现中国形象，中华民族的伟大复兴就将真正实现。
+            </p>
+        </section>
+
+        <!-- 关于我们 -->
+        <section class="about-section">
+            <h3 class="about-title">关于我们</h3>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-name">秦若嫣（组长）</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-name">李柏琳</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-name">莫郑斯羽</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-name">代吉杨宗</div>
+                </div>
+            </div>
+            
+            <div class="data-sources">
+                <h4 style="text-align: center; margin-bottom: 1rem; color: #333;">数据来源说明</h4>
+                <ul class="source-list">
+                    <li>国家电影局官方统计数据</li>
+                    <li>猫眼专业版数据平台</li>
+                    <li>豆瓣电影评分数据</li>
+                    <li>灯塔专业版数据平台</li>
+                    <li>拓普数据调研</li>
+                    <li>抓取的猫眼数据</li>
+                    <li>抓取的豆瓣数据（电影维度）</li>
+                    <li>抓取的豆瓣电影（评论维度）</li>
+                    <li>抓取的抖音数据</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ========== 滚动进度条 ==========
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('progressBar').style.width = scrollPercent + '%';
+        });
+
+        // ========== 滚动显现效果 ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有章节和图表容器
+        document.querySelectorAll('.chapter, .chart-container').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ========== 平滑滚动 ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ========== 图表初始化 ==========
+        // 图表1: 市场规模与份额变迁
+        function initChart1() {
+            const chartDom = document.getElementById('chart-box-share');
+            const myChart = echarts.init(chartDom);
+            
+            const years = ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'];
+            const totalBox = [564.39, 193.86, 454.54, 542.48, 487.19, 237.31, 444.51, 300.57, 502.67, 479.09, 518.32];
+            const domesticBox = [304.71, 65.45, 233.17, 353.24, 350.96, 204.65, 372.08, 276.19, 449.79, 419.54, 412.93];
+            const importedBox = [259.68, 128.41, 221.37, 189.24, 136.23, 32.66, 72.43, 24.38, 52.88, 59.55, 10.16];
+            const domesticRate = [53.99, 33.76, 51.30, 65.12, 72.04, 86.24, 83.71, 91.89, 89.48, 87.57, 79.67];
+            const importedRate = [46.01, 66.24, 48.70, 34.88, 27.96, 13.76, 16.29, 8.11, 10.52, 12.43, 20.33];
+
+            const option = {
+                backgroundColor: '#fff',
+                title: {
+                    text: '2015-2025 中国影市：市场规模与份额结构双重变迁',
+                    left: 'center',
+                    top: 15,
+                    textStyle: { fontSize: 20, fontWeight: 'bold', color: '#333' }
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: { type: 'cross' },
+                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                    formatter: function(params) {
+                        let res = `<div style="font-weight:bold; margin-bottom:5px; border-bottom:1px solid #ddd; padding-bottom:5px;">${params[0].name}年 数据详情</div>`;
+                        params.forEach(item => {
+                            let val = item.value;
+                            let unit = (item.seriesName.includes('占比')) ? '%' : ' 亿元';
+                            let style = (item.seriesName.includes('总票房')) ? 'font-weight:bold; color:#000;' : ''; 
+                            res += `<div style="display:flex; justify-content:space-between; min-width:180px; margin-bottom:3px; ${style}">
+                                      <span>${item.marker} ${item.seriesName}</span>
+                                      <span style="font-weight:bold">${val}${unit}</span>
+                                    </div>`;
+                        });
+                        return res;
+                    }
+                },
+                legend: {
+                    data: ['国产票房', '进口票房', '国产占比', '进口占比'],
+                    top: 60
+                },
+                grid: {
+                    left: '4%', 
+                    right: '4%', 
+                    bottom: '5%', 
+                    top: '18%',
+                    containLabel: true
+                },
+                xAxis: [{
+                    type: 'category',
+                    data: years,
+                    axisPointer: { type: 'shadow' },
+                    axisLine: { lineStyle: { color: '#999' } }
+                }],
+                yAxis: [
+                    {
+                        type: 'value',
+                        name: '票房金额 (亿元)',
+                        min: 0,
+                        max: 600, 
+                        position: 'left',
+                        axisLabel: { formatter: '{value}' },
+                        splitLine: { show: true, lineStyle: { type: 'dashed', color: '#eee' } }
+                    },
+                    {
+                        type: 'value',
+                        name: '份额占比 (%)',
+                        min: 0,
+                        max: 100,
+                        position: 'right',
+                        axisLabel: { formatter: '{value} %' },
+                        splitLine: { show: false }
+                    }
+                ],
+                series: [
+                    {
+                        name: '国产票房',
+                        type: 'bar',
+                        stack: 'total',
+                        barWidth: '40%',
+                        itemStyle: { color: 'rgba(238, 102, 102, 0.5)' },
+                        data: domesticBox
+                    },
+                    {
+                        name: '进口票房',
+                        type: 'bar',
+                        stack: 'total',
+                        itemStyle: { color: 'rgba(84, 112, 198, 0.5)' },
+                        data: importedBox
+                    },
+                    {
+                        name: '国产占比',
+                        type: 'line',
+                        yAxisIndex: 1,
+                        smooth: true,
+                        symbol: 'circle',
+                        symbolSize: 8,
+                        itemStyle: { color: '#EE6666', borderWidth: 2, borderColor: '#fff' },
+                        lineStyle: { width: 3, shadowColor: 'rgba(0,0,0,0.3)', shadowBlur: 10 },
+                        data: domesticRate,
+                        markPoint: {
+                            data: [{ type: 'max', name: '最高占比' }],
+                            symbolSize: 45
+                        }
+                    },
+                    {
+                        name: '进口占比',
+                        type: 'line',
+                        yAxisIndex: 1,
+                        smooth: true,
+                        symbol: 'circle',
+                        symbolSize: 8,
+                        itemStyle: { color: '#5470C6', borderWidth: 2, borderColor: '#fff' },
+                        lineStyle: { width: 3 },
+                        data: importedRate
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表2: 15维综合态势评估雷达图
+        function initChart2() {
+            const chartDom = document.getElementById('chart-radar-15dim');
+            const myChart = echarts.init(chartDom);
+
+            const option = {
+                backgroundColor: '#fff',
+                title: {
+                    text: '2025 中国影市：15维综合态势评估',
+                    left: 'center',
+                    top: 20,
+                    textStyle: { fontSize: 22, fontWeight: 'bold' }
+                },
+                tooltip: { trigger: 'item' },
+                legend: {
+                    data: ['2025年实际达成率', '行业基准线'],
+                    bottom: 30
+                },
+                radar: {
+                    indicator: [
+                        { name: '市场规模', max: 200 }, { name: '市场增速', max: 200 }, { name: '国产片份额', max: 200 },
+                        { name: '头部效应', max: 200 }, { name: '观影频次', max: 200 }, { name: '票价水平', max: 200 },
+                        { name: '银幕密度', max: 200 }, { name: '上座率', max: 200 }, { name: '周末票房占比', max: 200 },
+                        { name: '假期效应', max: 200 }, { name: '口碑影响', max: 200 }, { name: '社交传播', max: 200 },
+                        { name: '下沉市场', max: 200 }, { name: '产业协同', max: 200 }, { name: '国际对比', max: 200 }
+                    ],
+                    shape: 'polygon',
+                    radius: '60%',
+                    center: ['50%', '52%'],
+                    axisName: { color: '#666', fontSize: 11 },
+                    splitArea: { areaStyle: { color: ['rgba(255,255,255,1)', 'rgba(245,247,250,1)'] } },
+                    splitLine: { lineStyle: { color: '#E0E6F1' } }
+                },
+                series: [{
+                    name: '综合态势',
+                    type: 'radar',
+                    data: [
+                        { 
+                            value: new Array(15).fill(100), 
+                            name: '行业基准线', 
+                            symbol: 'none', 
+                            lineStyle: { type: 'dashed', color: '#5B8FF9', width: 1 } 
+                        },
+                        { 
+                            value: [86.4, 146.3, 106.2, 119.2, 95.0, 93.0, 82.3, 94.7, 96.3, 130.7, 105.0, 185.0, 94.0, 94.7, 96.1], 
+                            name: '2025年实际达成率', 
+                            symbol: 'circle', 
+                            symbolSize: 8, 
+                            itemStyle: { color: '#FF4D4F' }, 
+                            lineStyle: { width: 3, color: '#FF4D4F' }, 
+                            areaStyle: { color: 'rgba(255, 77, 79, 0.3)' } 
+                        }
+                    ]
+                }]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表3: 票房地形图
+        function initChart3() {
+            const chartDom = document.getElementById('chart-treemap-boxoffice');
+            const myChart = echarts.init(chartDom);
+
+            const data = [
+                { name: '哪吒之魔童闹海', value: 154.46, type: '国产', genre: '动画/喜剧', score: 8.2, person: 3284 },
+                { name: '唐探1900', value: 36.12, type: '国产', genre: '喜剧/悬疑', score: 7.8, person: 768 },
+                { name: '南京照相馆', value: 30.17, type: '国产', genre: '剧情/文艺', score: 7.5, person: 851 },
+                { name: '731', value: 19.42, type: '国产', genre: '历史/战争', score: 7.2, person: 545 },
+                { name: '浪浪山小妖怪', value: 17.17, type: '国产', genre: '动画/家庭', score: 7.3, person: 475 },
+                { name: '捕风追影', value: 12.66, type: '国产', genre: '悬疑/动作', score: 6.8, person: 341 },
+                { name: '封神第二部', value: 12.39, type: '国产', genre: '奇幻/动作', score: 6.9, person: 241 },
+                { name: '熊出没·重启未来', value: 8.22, type: '国产', genre: '动画/喜剧', score: 7.3, person: 176 },
+                { name: '长安的荔枝', value: 6.91, type: '国产', genre: '剧情/历史', score: 7.6, person: 184 },
+                { name: '射雕英雄传', value: 6.9, type: '国产', genre: '动作/武侠', score: 7.5, person: 142 },
+                { name: '志愿军:浴血和平', value: 6.33, type: '国产', genre: '战争/历史', score: 7.5, person: 168 },
+                { name: '罗小黑战记2', value: 5.34, type: '国产', genre: '动画/奇幻', score: 8.0, person: 147 },
+                { name: '浪浪人生', value: 4.43, type: '国产', genre: '剧情/冒险', score: 7.4, person: 121 },
+                { name: '侏罗纪世界:重生', value: 5.67, type: '进口', genre: '科幻/冒险', score: 7.2, person: 139 },
+                { name: 'F1:狂飙飞车', value: 4.49, type: '进口', genre: '动作/运动', score: 7.1, person: 91 }
+            ];
+
+            const flatData = data.map(item => ({
+                name: item.name,
+                value: item.value,
+                data: item,
+                itemStyle: { color: item.type === '国产' ? '#EE6666' : '#5470C6', borderWidth: 1, borderColor: '#fff' }
+            }));
+
+            const option = {
+                backgroundColor: '#fff',
+                title: {
+                    text: '2025年头部影片票房地形图',
+                    subtext: '矩形面积代表票房规模(亿元) | 红色:国产 / 蓝色:进口',
+                    left: 'center',
+                    top: 15,
+                    textStyle: { fontSize: 24, fontWeight: 'bold' }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(255,255,255,0.95)',
+                    formatter: function(info) {
+                        if (!info.data || !info.data.data) return '';
+                        const d = info.data.data;
+                        const color = d.type === '国产' ? '#d93025' : '#1a73e8';
+                        return `<div style="font-size:15px; font-weight:bold; margin-bottom:5px; color:#333;">${d.name}</div>
+                                <div style="font-size:12px; line-height:1.8; color:#555;">
+                                类型：${d.genre}<br/>票房：<span style="color:${color}; font-weight:bold; font-size:14px">${d.value} 亿元</span><br/>人次：${d.person} 万<br/>评分：<span style="color:#f5a623; font-weight:bold">★ ${d.score}</span></div>`;
+                    }
+                },
+                series: [{
+                    type: 'treemap',
+                    top: 70,
+                    bottom: 40,
+                    left: 'center',
+                    width: '95%',
+                    height: '80%',
+                    roam: false,
+                    breadcrumb: { show: false },
+                    label: {
+                        show: true,
+                        position: 'inside',
+                        formatter: function(params) {
+                            const val = params.value;
+                            const score = params.data.data.score;
+                            if (val < 6) {
+                                let name = params.name;
+                                if (name.length > 5) name = name.substring(0, 4) + '..';
+                                return `{titleSmall|${name}}\n{scoreSmall|★${score}}`;
+                            }
+                            return `{title|${params.name}}\n{val|${val}亿}  {score|★${score}}`;
+                        },
+                        rich: {
+                            title: { fontSize: 14, fontWeight: 'bold', color: '#fff', lineHeight: 22, textShadowColor: 'rgba(0,0,0,0.3)', textShadowBlur: 2 },
+                            val: { fontSize: 12, color: 'rgba(255,255,255,0.9)', lineHeight: 16 },
+                            score: { fontSize: 12, color: '#FFD700', fontWeight: 'bold', lineHeight: 16 },
+                            titleSmall: { fontSize: 11, fontWeight: 'bold', color: '#fff', lineHeight: 14, textShadowColor: 'rgba(0,0,0,0.3)', textShadowBlur: 2 },
+                            scoreSmall: { fontSize: 10, color: '#FFD700', lineHeight: 12, fontWeight: 'bold' }
+                        }
+                    },
+                    data: flatData
+                }]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表4: 市场解构与趋势
+        function initChart4() {
+            const chartDom = document.getElementById('chart-market-trend');
+            const myChart = echarts.init(chartDom);
+
+            const option = {
+                backgroundColor: '#fff',
+                title: {
+                    text: '2015-2025 中国影市：市场解构与趋势',
+                    subtext: '柱状:票房(亿) | 红线:人次(亿) | 蓝线:票价(元)',
+                    left: 'center',
+                    top: 15,
+                    textStyle: { fontSize: 22, fontWeight: 'bold' }
+                },
+                tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+                legend: {
+                    data: ['总票房', '观影人次', '平均票价'],
+                    top: 65,
+                    left: 'center'
+                },
+                grid: {
+                    left: '5%',
+                    right: '5%',
+                    bottom: '15%',
+                    top: '22%',
+                    containLabel: true
+                },
+                dataZoom: [{ type: 'slider', xAxisIndex: [0], bottom: 35 }, { type: 'inside', xAxisIndex: [0] }],
+                xAxis: {
+                    type: 'category',
+                    data: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                    boundaryGap: false
+                },
+                yAxis: [
+                    {
+                        type: 'value',
+                        name: '观影人次 (亿)',
+                        position: 'left',
+                        axisLine: { lineStyle: { color: '#EE6666' } },
+                        axisLabel: { color: '#EE6666' },
+                        splitLine: { show: true, lineStyle: { type: 'dashed', color: '#eee' } }
+                    },
+                    {
+                        type: 'value',
+                        name: '平均票价 (元)',
+                        position: 'right',
+                        min: 30,
+                        max: 60,
+                        axisLine: { lineStyle: { color: '#5470C6' } },
+                        axisLabel: { color: '#5470C6' },
+                        splitLine: { show: false }
+                    },
+                    {
+                        type: 'value',
+                        min: 0,
+                        max: 750,
+                        show: false
+                    }
+                ],
+                series: [
+                    {
+                        name: '总票房',
+                        type: 'bar',
+                        yAxisIndex: 2,
+                        data: [564.39, 193.86, 454.54, 542.48, 487.19, 237.31, 444.51, 300.57, 502.67, 479.09, 518.32],
+                        barWidth: '55%',
+                        itemStyle: { color: 'rgba(154, 174, 219, 0.4)', borderRadius: [3, 3, 0, 0] }
+                    },
+                    {
+                        name: '观影人次',
+                        type: 'line',
+                        yAxisIndex: 0,
+                        data: [11.9, 4.1, 9.6, 11.4, 10.4, 5.0, 9.5, 8.5, 10.8, 10.5, 12.38],
+                        smooth: false,
+                        symbol: 'circle',
+                        symbolSize: 8,
+                        itemStyle: { color: '#EE6666' },
+                        lineStyle: { width: 3 },
+                        markPoint: {
+                            symbol: 'pin',
+                            data: [{ type: 'max', name: '新高' }, { type: 'min', name: '低谷' }]
+                        }
+                    },
+                    {
+                        name: '平均票价',
+                        type: 'line',
+                        yAxisIndex: 1,
+                        data: [47.24, 47.08, 47.41, 47.50, 46.91, 47.00, 47.00, 35.48, 46.76, 45.80, 41.86],
+                        smooth: false,
+                        symbol: 'emptyCircle',
+                        symbolSize: 8,
+                        itemStyle: { color: '#5470C6' },
+                        lineStyle: { width: 3, type: 'dashed' },
+                        markPoint: {
+                            symbol: 'pin',
+                            data: [{ type: 'max', name: '峰值' }, { type: 'min', name: '新低' }]
+                        }
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表5: 类型版图重塑
+        function initChart5() {
+            const chartDom = document.getElementById('chart-genre-radar');
+            const myChart = echarts.init(chartDom);
+
+            const option = {
+                backgroundColor: '#fff',
+                title: {
+                    text: '2015-2025 类型版图重塑：从"硬核"到"叙事"',
+                    subtext: '蓝区:2015(动作/科幻主导) | 红区:2025(动画/悬疑/历史崛起)',
+                    left: 'center',
+                    top: 15,
+                    textStyle: { fontSize: 22, fontWeight: 'bold' }
+                },
+                tooltip: { trigger: 'item' },
+                legend: {
+                    data: ['2015年 分布', '2025年 分布'],
+                    bottom: 20
+                },
+                radar: {
+                    indicator: [
+                        { name: '科幻', max: 20 }, { name: '动作', max: 20 }, { name: '喜剧', max: 20 },
+                        { name: '战争', max: 20 }, { name: '剧情', max: 20 }, { name: '悬疑', max: 20 },
+                        { name: '历史', max: 20 }, { name: '动画', max: 20 }
+                    ],
+                    shape: 'circle',
+                    radius: '60%',
+                    center: ['50%', '55%'],
+                    splitNumber: 4,
+                    axisName: { color: '#333', fontSize: 14, fontWeight: 'bold' },
+                    splitArea: { areaStyle: { color: ['#F9F9F9', '#FFF'] } }
+                },
+                series: [{
+                    name: '类型分布对比',
+                    type: 'radar',
+                    data: [
+                        { 
+                            value: [13.43, 17.91, 14.93, 2.24, 2.99, 2.24, 1.49, 4.48], 
+                            name: '2015年 分布', 
+                            symbol: 'none', 
+                            lineStyle: { width: 2, type: 'dashed', color: '#5470C6' }, 
+                            areaStyle: { color: 'rgba(84, 112, 198, 0.3)' } 
+                        },
+                        { 
+                            value: [3.03, 12.12, 12.12, 6.06, 9.09, 9.09, 9.09, 12.12], 
+                            name: '2025年 分布', 
+                            symbol: 'circle', 
+                            symbolSize: 6, 
+                            lineStyle: { width: 3, color: '#EE6666' }, 
+                            areaStyle: { color: 'rgba(238, 102, 102, 0.4)' } 
+                        }
+                    ]
+                }]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表6: 情感矩阵
+        function initChart6() {
+            const chartDom = document.getElementById('chart-emotion-matrix');
+            const myChart = echarts.init(chartDom);
+
+            const movies = ['哪吒之魔童闹海', '南京照相馆', '浪浪山小妖怪', '捕风追影', '唐探1900', '731'];
+            const emotions = ['燃/特效', '泪目/感动', '治愈/温暖', '思考/深度', '女性力量', '家庭/亲情', '历史/记忆', '成长/励志'];
+            const data = [
+                [0, 0, 8500], [0, 1, 6200], [0, 2, 3800], [0, 3, 2500], [0, 4, 1200], [0, 5, 5500], [0, 6, 800], [0, 7, 7200],
+                [1, 0, 1200], [1, 1, 9800], [1, 2, 2800], [1, 3, 6500], [1, 4, 8200], [1, 5, 6800], [1, 6, 9500], [1, 7, 3500],
+                [2, 0, 3200], [2, 1, 5500], [2, 2, 7200], [2, 3, 4800], [2, 4, 3800], [2, 5, 4200], [2, 6, 600], [2, 7, 8900],
+                [3, 0, 2800], [3, 1, 2200], [3, 2, 1500], [3, 3, 8900], [3, 4, 2800], [3, 5, 1200], [3, 6, 1800], [3, 7, 4200],
+                [4, 0, 4500], [4, 1, 1800], [4, 2, 2200], [4, 3, 3200], [4, 4, 800], [4, 5, 2800], [4, 6, 400], [4, 7, 2800],
+                [5, 0, 800], [5, 1, 4200], [5, 2, 600], [5, 3, 7500], [5, 4, 1500], [5, 5, 2200], [5, 6, 8900], [5, 7, 1800]
+            ];
+
+            const colors = ['#FF5722', '#2196F3', '#FFC107', '#673AB7', '#E91E63', '#4CAF50', '#795548', '#009688'];
+            const seriesData = [];
+            data.forEach(item => {
+                seriesData.push({
+                    value: [item[0], item[1], item[2]],
+                    itemStyle: { 
+                        color: colors[Math.floor(Math.random() * colors.length)], 
+                        shadowBlur: 5, 
+                        shadowColor: 'rgba(0,0,0,0.2)' 
+                    }
+                });
+            });
+
+            const option = {
+                backgroundColor: '#fff',
+                title: {
+                    text: '2025 热门影片情感矩阵 (Punch Card)',
+                    subtext: '横轴:电影 | 纵轴:情感 | 气泡大小:讨论热度',
+                    left: 'center',
+                    top: 15,
+                    textStyle: { fontSize: 22, fontWeight: 'bold' }
+                },
+                tooltip: {
+                    position: 'top',
+                    axisPointer: { type: 'cross' }
+                },
+                grid: {
+                    left: '5%',
+                    right: '10%',
+                    bottom: '10%',
+                    top: '20%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    data: movies,
+                    axisLine: { show: false },
+                    axisTick: { show: false },
+                    axisLabel: { fontSize: 13, fontWeight: 'bold' },
+                    splitLine: { show: true, lineStyle: { type: 'dashed', color: '#eee' } }
+                },
+                yAxis: {
+                    type: 'category',
+                    data: emotions,
+                    axisLine: { show: false },
+                    axisTick: { show: false },
+                    axisLabel: { fontSize: 12, fontWeight: 'bold' },
+                    splitLine: { show: true, lineStyle: { type: 'dashed', color: '#eee' } }
+                },
+                series: [{
+                    name: '情感打卡',
+                    type: 'scatter',
+                    data: seriesData,
+                    symbolSize: function(val) { return Math.max((val[2] / 9800) * 80, 8); },
+                    itemStyle: { opacity: 0.85, borderColor: '#fff', borderWidth: 2 },
+                    emphasis: { 
+                        focus: 'series', 
+                        itemStyle: { opacity: 1, borderColor: '#333', borderWidth: 2, shadowBlur: 20 } 
+                    }
+                }]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表7: 类型评分分布
+        function initChart7() {
+            const chartDom = document.getElementById('chart-genre-boxplot');
+            const myChart = echarts.init(chartDom);
+
+            const option = {
+                backgroundColor: '#fff',
+                title: {
+                    text: '2025年电影类型评分分布详细统计',
+                    left: 'center',
+                    top: '4%',
+                    textStyle: { fontSize: 24, fontWeight: 'bold' }
+                },
+                tooltip: { trigger: 'item', axisPointer: { type: 'shadow' } },
+                grid: {
+                    left: '12%',
+                    right: '10%',
+                    top: '15%',
+                    bottom: '12%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'value',
+                    name: '评分',
+                    min: 6,
+                    max: 8.5,
+                    splitLine: { lineStyle: { type: 'dashed', color: '#eee' } }
+                },
+                yAxis: {
+                    type: 'category',
+                    data: ['动画', '历史', '战争', '奇幻', '剧情', '科幻', '动作', '喜剧', '悬疑', '爱情'],
+                    axisLabel: { fontSize: 14, fontWeight: 'bold' },
+                    axisTick: { show: false }
+                },
+                series: [
+                    {
+                        name: '评分分布区间',
+                        type: 'boxplot',
+                        data: [
+                            [6.4, 7.2, 7.3, 8.0, 8.3],
+                            [6.9, 7.15, 7.3, 7.55, 7.8],
+                            [6.8, 7.1, 7.3, 7.5, 7.8],
+                            [6.2, 6.7, 7.05, 8.02, 8.3],
+                            [6.3, 6.9, 7.1, 7.3, 7.8],
+                            [6.5, 6.78, 6.85, 7.2, 8.0],
+                            [6.2, 6.8, 7.0, 7.1, 7.6],
+                            [6.4, 6.72, 6.9, 7.18, 8.2],
+                            [6.6, 6.7, 6.8, 7.0, 7.8],
+                            [6.3, 6.6, 6.8, 7.02, 7.3]
+                        ],
+                        itemStyle: { color: '#5b9bd5', borderColor: '#3a6ea5', borderWidth: 2 }
+                    },
+                    {
+                        name: '平均评分',
+                        type: 'scatter',
+                        data: [7.49, 7.31, 7.29, 7.26, 7.08, 7.02, 7.00, 6.98, 6.94, 6.8],
+                        symbolSize: 14,
+                        symbol: 'diamond',
+                        itemStyle: { color: '#d94e33' },
+                        z: 10
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表8: 热度与票房相关性
+        function initChart8() {
+            const chartDom = document.getElementById('chart-likes-box-scatter');
+            const myChart = echarts.init(chartDom);
+
+            const data = [
+                { name: "哪吒之魔童闹海", likes: 18500, box: 154.46, type: "国产" },
+                { name: "唐探1900", likes: 6800, box: 36.12, type: "国产" },
+                { name: "南京照相馆", likes: 9200, box: 30.17, type: "国产" },
+                { name: "731", likes: 5500, box: 19.42, type: "国产" },
+                { name: "浪浪山小妖怪", likes: 7800, box: 17.17, type: "国产" },
+                { name: "捕风追影", likes: 4200, box: 12.66, type: "国产" },
+                { name: "封神第二部", likes: 3800, box: 12.39, type: "国产" },
+                { name: "熊出没·重启未来", likes: 5200, box: 8.22, type: "国产" },
+                { name: "长安的荔枝", likes: 4800, box: 6.91, type: "国产" },
+                { name: "射雕英雄传", likes: 3500, box: 6.9, type: "国产" },
+                { name: "志愿军：浴血和平", likes: 3200, box: 6.33, type: "国产" },
+                { name: "侏罗纪世界：重生", likes: 2800, box: 5.67, type: "进口" },
+                { name: "罗小黑战记2", likes: 4500, box: 5.34, type: "国产" },
+                { name: "F1：狂飙飞车", likes: 2200, box: 4.49, type: "进口" },
+                { name: "浪浪人生", likes: 3800, box: 4.43, type: "国产" }
+            ];
+
+            const domesticData = data.filter(d => d.type === '国产').map(d => [d.likes, d.box, d.name]);
+            const importData = data.filter(d => d.type === '进口').map(d => [d.likes, d.box, d.name]);
+
+            const option = {
+                backgroundColor: '#fcfcfc',
+                title: {
+                    text: '抖音热度与票房相关性：双强效应明显',
+                    subtext: '显著正相关 (R=0.9372)',
+                    left: 'center',
+                    top: 15,
+                    textStyle: { fontSize: 24, fontWeight: 'bold' }
+                },
+                tooltip: {
+                    trigger: 'item',
+                    formatter: function(params) {
+                        const v = params.value;
+                        return `🎬 ${v[2]}<br/><span style="color:#EE6666">● 类型：</span>${params.seriesName}<br/>❤️ 抖音点赞：<b>${v[0]}</b> 万<br/>💰 累计票房：<b>${v[1]}</b> 亿元`;
+                    }
+                },
+                legend: {
+                    data: ['国产影片', '进口影片', '趋势线'],
+                    top: 65,
+                    left: 'center'
+                },
+                grid: {
+                    left: '8%',
+                    right: '12%',
+                    bottom: '12%',
+                    top: '18%',
+                    containLabel: true
+                },
+                xAxis: {
+                    name: '抖音点赞量 (万)',
+                    type: 'value',
+                    min: 1000,
+                    splitLine: { show: false }
+                },
+                yAxis: {
+                    name: '票房 (亿元)',
+                    type: 'value',
+                    scale: true,
+                    splitLine: { show: false }
+                },
+                series: [
+                    {
+                        name: '国产影片',
+                        type: 'scatter',
+                        data: domesticData,
+                        symbolSize: function(data) { return Math.sqrt(data[1]) * 3 + 15; },
+                        itemStyle: { 
+                            color: '#EE6666', 
+                            shadowBlur: 10, 
+                            opacity: 0.9 
+                        }
+                    },
+                    {
+                        name: '进口影片',
+                        type: 'scatter',
+                        data: importData,
+                        symbolSize: function(data) { return Math.sqrt(data[1]) * 3 + 15; },
+                        itemStyle: { 
+                            color: '#5470C6', 
+                            shadowBlur: 10, 
+                            opacity: 0.9 
+                        }
+                    },
+                    {
+                        name: '趋势线',
+                        type: 'line',
+                        data: [[1500, -13.68], [20000, 143.57]],
+                        symbol: 'none',
+                        lineStyle: { color: '#555', width: 2, type: 'dashed', opacity: 0.6 }
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表9: 票房与声量全周期复盘
+        function initChart9() {
+            const chartDom = document.getElementById('chart-box-volume-timeline');
+            const myChart = echarts.init(chartDom);
+
+            const option = {
+                backgroundColor: '#fff',
+                title: {
+                    text: '2025 现象级影片：票房与声量全周期复盘',
+                    subtext: '左轴:累计票房(亿) | 右轴:抖音声量(万)',
+                    left: 'center',
+                    top: 15,
+                    textStyle: { fontSize: 22, fontWeight: 'bold' }
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: { type: 'line' }
+                },
+                legend: {
+                    data: ['累计票房', '话题声量'],
+                    top: 65,
+                    left: 'center'
+                },
+                grid: {
+                    left: '5%',
+                    right: '5%',
+                    bottom: '15%',
+                    top: '20%',
+                    containLabel: true
+                },
+                dataZoom: [
+                    { type: 'slider', xAxisIndex: [0], bottom: 35 },
+                    { type: 'inside', xAxisIndex: [0] }
+                ],
+                xAxis: {
+                    type: 'category',
+                    data: ['2025-01-29', '2025-02-01', '2025-02-05', '2025-02-10', '2025-02-15', '2025-02-20', '2025-02-25', '2025-03-01', '2025-03-05', '2025-03-10', '2025-03-15', '2025-03-20', '2025-03-25', '2025-03-29'],
+                    boundaryGap: false,
+                    axisLabel: { formatter: function(value) { return value.slice(5); } }
+                },
+                yAxis: [
+                    {
+                        type: 'value',
+                        name: '累计票房 (亿元)',
+                        position: 'left',
+                        axisLine: { lineStyle: { color: '#EE6666' } },
+                        axisLabel: { color: '#EE6666' },
+                        splitLine: { show: true, lineStyle: { type: 'dashed', color: '#eee' } }
+                    },
+                    {
+                        type: 'value',
+                        name: '抖音声量 (万)',
+                        position: 'right',
+                        axisLine: { lineStyle: { color: '#5470C6' } },
+                        axisLabel: { color: '#5470C6' },
+                        splitLine: { show: false }
+                    }
+                ],
+                series: [
+                    {
+                        name: '累计票房',
+                        type: 'line',
+                        yAxisIndex: 0,
+                        data: [8.5, 14.5, 22.1, 29.6, 36.2, 42.0, 47.0, 50.4, 53.6, 56.6, 59.0, 60.8, 61.8, 62.6],
+                        smooth: true,
+                        symbol: 'none',
+                        itemStyle: { color: '#EE6666' },
+                        lineStyle: { width: 3 },
+                        areaStyle: {
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: 'rgba(238, 102, 102, 0.6)' },
+                                { offset: 1, color: 'rgba(238, 102, 102, 0.05)' }
+                            ])
+                        }
+                    },
+                    {
+                        name: '话题声量',
+                        type: 'line',
+                        yAxisIndex: 1,
+                        data: [1500, 2100, 2800, 4800, 6650, 8350, 9850, 10910, 11910, 12910, 13760, 14460, 14960, 15360],
+                        smooth: true,
+                        symbol: 'circle',
+                        symbolSize: 6,
+                        itemStyle: { color: '#5470C6' },
+                        lineStyle: { width: 2, type: 'dashed' }
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表10: 受众年龄金字塔
+        function initChart10() {
+            const chartDom = document.getElementById('chart-age-pyramid');
+            const myChart = echarts.init(chartDom);
+
+            const ageGroups = ['19岁以下', '20-24岁', '25-29岁', '30-34岁', '35-39岁', '40-44岁', '45岁以上'];
+            const domesticPct = [-12.5, -28.6, -32.4, -18.2, -6.8, -1.3, -0.2];
+            const importedPct = [8.2, 22.3, 29.1, 25.4, 10.5, 3.2, 1.3];
+
+            const option = {
+                backgroundColor: '#fff',
+                title: [
+                    {
+                        text: '2025 电影受众画像：国产片 vs 进口片',
+                        subtext: '国产片受众更年轻化，进口片在30+熟龄群体更有市场',
+                        left: 'center',
+                        top: 15,
+                        textStyle: { fontSize: 22, fontWeight: 'bold', color: '#333' },
+                        subtextStyle: { fontSize: 13, color: '#666' }
+                    },
+                    {
+                        text: '交互提示：悬停条形可查看具体人数与占比详情',
+                        left: 'center',
+                        bottom: 10,
+                        textStyle: { fontSize: 12, color: '#999', fontWeight: 'normal' }
+                    }
+                ],
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: { type: 'shadow' },
+                    backgroundColor: 'rgba(255,255,255,0.95)',
+                    borderColor: '#ccc', borderWidth: 1, padding: 12,
+                    formatter: function(params) {
+                        var result = '<div style="font-weight:bold;margin-bottom:5px;">' + params[0].name + ' 受众分布</div>';
+                        params.forEach(function(item) {
+                            var val = Math.abs(item.value);
+                            var color = item.color;
+                            result += '<div style="margin-top:4px;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background-color:' + color + ';margin-right:5px;"></span>' + item.seriesName + ': <b>' + val + '%</b></div>';
+                        });
+                        return result;
+                    }
+                },
+                legend: {
+                    data: ['国产片', '进口片'],
+                    top: 70,
+                    left: 'center'
+                },
+                grid: {
+                    left: '10%',
+                    right: '10%',
+                    bottom: '15%',
+                    top: '20%',
+                    containLabel: true
+                },
+                xAxis: [
+                    {
+                        type: 'value',
+                        max: 35,
+                        min: -35,
+                        axisLabel: {
+                            formatter: function(value) { return Math.abs(value) + '%'; }
+                        },
+                        splitLine: { show: true, lineStyle: { type: 'dashed', color: '#eee' } },
+                        axisLine: { show: false },
+                        axisTick: { show: false }
+                    }
+                ],
+                yAxis: [
+                    {
+                        type: 'category',
+                        data: ageGroups,
+                        axisTick: { show: false },
+                        axisLine: { show: false },
+                        axisLabel: { margin: 20, fontWeight: 'bold', color: '#333' }
+                    }
+                ],
+                series: [
+                    {
+                        name: '国产片',
+                        type: 'bar',
+                        stack: 'total',
+                        data: domesticPct,
+                        itemStyle: { 
+                            color: '#EE6666', 
+                            borderRadius: [4, 0, 0, 4] 
+                        },
+                        label: {
+                            show: true,
+                            position: 'left',
+                            formatter: function(params) { return Math.abs(params.value) + '%'; }
+                        },
+                        markArea: {
+                            silent: true,
+                            itemStyle: {
+                                color: 'rgba(255, 215, 0, 0.15)',
+                                borderWidth: 1,
+                                borderType: 'dashed',
+                                borderColor: '#FFD700'
+                            },
+                            data: [
+                                [
+                                    {
+                                        name: '主力观众群体 (20-29岁)\n占比 ~48.6%',
+                                        yAxis: '20-24岁',
+                                        label: {
+                                            position: 'right',
+                                            offset: [150, 0],
+                                            color: '#d48806',
+                                            fontSize: 13, fontWeight: 'bold', lineHeight: 20
+                                        }
+                                    },
+                                    { yAxis: '25-29岁' }
+                                ]
+                            ]
+                        }
+                    },
+                    {
+                        name: '进口片',
+                        type: 'bar',
+                        stack: 'total',
+                        data: importedPct,
+                        itemStyle: { 
+                            color: '#5470C6', 
+                            borderRadius: [0, 4, 4, 0] 
+                        },
+                        label: {
+                            show: true,
+                            position: 'right',
+                            formatter: '{c}%'
+                        }
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表11: 地域分布双引擎
+        function initChart11() {
+            const chartDom = document.getElementById('chart-region-distribution');
+            const myChart = echarts.init(chartDom);
+
+            const rawData = [
+                { name: '广东', value: 65.42, growth: 23.5 }, { name: '江苏', value: 42.18, growth: 21.8 },
+                { name: '浙江', value: 38.56, growth: 22.4 }, { name: '北京', value: 32.15, growth: 18.9 },
+                { name: '上海', value: 28.34, growth: 19.6 }, { name: '四川', value: 24.78, growth: 24.2 },
+                { name: '山东', value: 22.34, growth: 21.3 }, { name: '河南', value: 19.87, growth: 22.1 },
+                { name: '湖北', value: 18.65, growth: 20.5 }, { name: '湖南', value: 17.92, growth: 23.8 },
+                { name: '福建', value: 15.34, growth: 19.8 }, { name: '安徽', value: 16.23, growth: 21.5 },
+                { name: '河北', value: 14.56, growth: 20.9 }, { name: '陕西', value: 12.89, growth: 22.7 },
+                { name: '辽宁', value: 13.45, growth: 19.4 }, { name: '江西', value: 11.78, growth: 21.9 },
+                { name: '重庆', value: 10.56, growth: 24.1 }, { name: '广西', value: 12.45, growth: 21.6 },
+                { name: '天津', value: 8.91, growth: 18.7 }, { name: '云南', value: 9.34, growth: 23.3 },
+                { name: '贵州', value: 8.67, growth: 22.8 }, { name: '山西', value: 8.23, growth: 22.4 },
+                { name: '黑龙江', value: 7.89, growth: 20.8 }, { name: '吉林', value: 6.78, growth: 19.7 },
+                { name: '内蒙古', value: 5.67, growth: 21.2 }, { name: '甘肃', value: 5.12, growth: 22.1 },
+                { name: '海南', value: 4.89, growth: 25.3 }, { name: '新疆', value: 4.23, growth: 20.5 },
+                { name: '宁夏', value: 3.45, growth: 23.1 }, { name: '青海', value: 2.78, growth: 24.5 },
+                { name: '西藏', value: 1.89, growth: 26.2 }, { name: '台湾', value: 3.21, growth: 15.3 },
+                { name: '香港', value: 2.34, growth: 12.8 }, { name: '澳门', value: 0.89, growth: 8.9 }
+            ];
+
+            const dataLeft = [...rawData].sort((a, b) => b.value - a.value);
+            const dataRight = [...rawData].sort((a, b) => b.growth - a.growth);
+
+            const option = {
+                backgroundColor: '#ffffff',
+                title: [
+                    {
+                        text: '2025年全国票房地域分布：规模与潜力双引擎',
+                        left: 'center',
+                        top: '2%',
+                        textStyle: { fontSize: 20, fontWeight: 'bold', color: '#1a1a1a' }
+                    },
+                    {
+                        text: '核心存量：票房总量 (亿元)',
+                        left: '25%',
+                        top: '10%',
+                        textAlign: 'center',
+                        textStyle: { fontSize: 14, color: '#003366', fontWeight: 'bold' }
+                    },
+                    {
+                        text: '下沉增量：同比增长 (%)',
+                        left: '75%',
+                        top: '10%',
+                        textAlign: 'center',
+                        textStyle: { fontSize: 14, color: '#8B0000', fontWeight: 'bold' }
+                    }
+                ],
+                tooltip: { trigger: 'item' },
+                graphic: [
+                    {
+                        type: 'text',
+                        left: 'center',
+                        bottom: '5%',
+                        style: {
+                            text: '💡 交互说明：悬停查看精准数值 | 左侧展示市场体量，右侧展示增长动能',
+                            font: '14px Microsoft YaHei',
+                            fill: '#888'
+                        }
+                    }
+                ],
+                series: [
+                    {
+                        type: 'pie',
+                        roseType: 'area',
+                        radius: ['5%', '30%'],
+                        center: ['25%', '48%'],
+                        itemStyle: {
+                            borderRadius: 5,
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: '#1e3c72' },
+                                { offset: 1, color: '#2a5298' }
+                            ])
+                        },
+                        labelLine: { length: 15, length2: 35, lineStyle: { color: '#003366' } },
+                        label: {
+                            show: true,
+                            formatter: '{name|{b}}\n{hr|}\n{value|{c} 亿}',
+                            rich: {
+                                name: { fontSize: 12, color: '#333', fontWeight: 'bold', padding: [2, 0] },
+                                hr: { borderColor: '#003366', width: '100%', borderWidth: 0.5, height: 0 },
+                                value: { fontSize: 11, color: '#003366', fontWeight: 'bold', padding: [2, 0] }
+                            }
+                        },
+                        data: dataLeft
+                    },
+                    {
+                        type: 'pie',
+                        roseType: 'area',
+                        radius: ['5%', '30%'],
+                        center: ['75%', '48%'],
+                        itemStyle: {
+                            borderRadius: 5,
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: '#8B0000' },
+                                { offset: 1, color: '#FF4D4D' }
+                            ])
+                        },
+                        labelLine: { length: 15, length2: 35, lineStyle: { color: '#8B0000' } },
+                        label: {
+                            show: true,
+                            formatter: '{name|{b}}\n{hr|}\n{growth|{c}%}',
+                            rich: {
+                                name: { fontSize: 12, color: '#333', fontWeight: 'bold', padding: [2, 0] },
+                                hr: { borderColor: '#8B0000', width: '100%', borderWidth: 0.5, height: 0 },
+                                growth: { fontSize: 11, color: '#8B0000', fontWeight: 'bold', padding: [2, 0] }
+                            }
+                        },
+                        data: dataRight.map(d => ({ name: d.name, value: d.growth }))
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表12: 口碑画像矩阵
+        function initChart12() {
+            const chartDom = document.getElementById('chart-radar-matrix');
+            const myChart = echarts.init(chartDom);
+
+            const movies = [
+                { name: '南京照相馆', value: [8.8, 7.5, 7.8, 8.2, 92.3, 2.3, 12, 56.2] },
+                { name: '哪吒之魔童闹海', value: [8.4, 8.2, 8.4, 7.9, 88.7, 4.5, 18, 48.5] },
+                { name: '罗小黑战记2', value: [8.7, 7.9, 8.1, 8.4, 90.1, 3.1, 8, 52.8] },
+                { name: '浪浪山小妖怪', value: [8.5, 7.3, 7.6, 8.0, 87.5, 3.8, 10, 45.3] },
+                { name: '捕风追影', value: [8.1, 7.8, 8.0, 7.7, 85.2, 4.2, 9, 42.1] },
+                { name: '封神第二部', value: [7.8, 7.6, 7.8, 7.5, 82.1, 5.1, 7, 38.9] },
+                { name: '志愿军：浴血和平', value: [8.2, 7.5, 7.7, 8.1, 86.8, 3.5, 6, 45.6] },
+                { name: '长安的荔枝', value: [7.9, 7.1, 7.4, 7.6, 84.3, 4.8, 5, 41.2] },
+                { name: '第二十条', value: [8.1, 7.8, 8.1, 7.8, 85.7, 4.1, 4, 43.8] },
+                { name: '热辣滚烫', value: [7.5, 7.2, 7.5, 7.3, 80.1, 5.8, 3, 36.7] },
+                { name: '流浪地球3', value: [8.3, 8.0, 8.2, 8.2, 87.9, 3.9, 15, 49.3] },
+                { name: '我和我的青春', value: [7.9, 7.6, 7.8, 7.7, 84.7, 4.3, 11, 41.5] },
+                { name: '中国医生2', value: [8.0, 7.4, 7.6, 7.9, 83.9, 4.5, 9, 40.2] },
+                { name: '无名之辈2', value: [8.2, 7.7, 7.9, 8.0, 86.2, 3.7, 8, 44.1] },
+                { name: '疯狂的石头3', value: [7.7, 7.5, 7.7, 7.6, 82.3, 4.9, 6, 37.8] }
+            ];
+
+            const indicators = [
+                { name: '豆瓣', max: 9 }, { name: '猫眼', max: 9 }, { name: '淘票票', max: 9 }, 
+                { name: 'IMDb', max: 9 }, { name: '口碑', max: 100 }, { name: '争议', max: 6, inverse: true }, 
+                { name: '长尾', max: 20 }, { name: '五星%', max: 60 }
+            ];
+
+            const radarConfigs = [];
+            const seriesConfigs = [];
+            const titleConfigs = [];
+
+            movies.forEach((movie, idx) => {
+                const row = Math.floor(idx / 5);
+                const col = idx % 5;
+                const centerX = (col * 14 + 10) + '%';
+                const centerY = (row * 28 + 20) + '%';
+                
+                titleConfigs.push({
+                    text: movie.name,
+                    left: centerX,
+                    top: (row * 28 + 32) + '%',
+                    textAlign: 'center',
+                    textStyle: { fontSize: 12, color: '#444', fontWeight: 'bold' }
+                });
+                
+                radarConfigs.push({
+                    indicator: indicators,
+                    center: [centerX, centerY],
+                    radius: '16%',
+                    shape: 'circle',
+                    axisName: { show: true, color: '#999', fontSize: 8 },
+                    splitArea: { show: false },
+                    splitLine: { lineStyle: { color: 'rgba(0,0,0,0.05)' } }
+                });
+                
+                seriesConfigs.push({
+                    type: 'radar',
+                    radarIndex: idx,
+                    data: [{
+                        value: movie.value,
+                        name: movie.name,
+                        symbol: 'none',
+                        lineStyle: { width: 2, color: '#FF4D4F', shadowBlur: 8, shadowColor: 'rgba(255, 77, 79, 0.6)' },
+                        areaStyle: { color: 'rgba(255, 77, 79, 0.4)' }
+                    }]
+                });
+            });
+
+            radarConfigs.push({
+                indicator: indicators,
+                center: ['85%', '50%'],
+                radius: '35%',
+                shape: 'circle',
+                axisName: { show: true, color: '#333', fontSize: 12, fontWeight: 'bold' },
+                splitArea: { areaStyle: { color: ['#F9F9F9', '#FFF'] } },
+                splitLine: { lineStyle: { color: '#EEE' } }
+            });
+
+            seriesConfigs.push({
+                type: 'radar',
+                radarIndex: 15,
+                data: movies.map((m, i) => ({
+                    value: m.value,
+                    name: m.name,
+                    symbol: 'none',
+                    lineStyle: { width: i === 0 ? 3 : 1, opacity: i === 0 ? 1 : 0.2, color: '#FF4D4F' },
+                    areaStyle: { opacity: i === 0 ? 0.3 : 0.05, color: '#FF4D4F' }
+                }))
+            });
+
+            titleConfigs.push({
+                text: '全样本全维对比中心',
+                left: '85%',
+                top: '85%',
+                textAlign: 'center',
+                textStyle: { fontSize: 18, color: '#FF4D4F', fontWeight: 'bold' }
+            });
+
+            const option = {
+                backgroundColor: '#FFFFFF',
+                title: [
+                    { text: '2025 优质影片口碑画像：矩阵指纹 vs 全局对比', left: 'center', top: '2%', textStyle: { fontSize: 24 } },
+                    ...titleConfigs
+                ],
+                tooltip: { trigger: 'item' },
+                radar: radarConfigs,
+                series: seriesConfigs,
+                graphic: [
+                    {
+                        type: 'group',
+                        left: 'center',
+                        bottom: '2%',
+                        children: [
+                            { type: 'rect', shape: { width: 500, height: 30, r: 15 }, style: { fill: '#F5F5F5' } },
+                            { 
+                                type: 'text', 
+                                position: [250, 15], 
+                                style: { 
+                                    text: '💡 交互提示：左侧查看单片指纹，右侧查看行业全景对比；鼠标悬停可查看具体评分维度数值详情', 
+                                    textAlign: 'center', 
+                                    textVerticalAlign: 'middle', 
+                                    fill: '#666', 
+                                    fontSize: 12 
+                                } 
+                            }
+                        ]
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表13: 口碑票房双维度分析
+        function initChart13() {
+            const chartDom = document.getElementById('chart-bcg-matrix');
+            const myChart = echarts.init(chartDom);
+
+            const rawData = [
+                { name: "哪吒之魔童闹海", box: 154.46, score: 8.8, type: "国产", cat: "动画", want: 195 },
+                { name: "唐探1900", box: 36.12, score: 7.2, type: "国产", cat: "喜剧", want: 145 },
+                { name: "南京照相馆", box: 30.17, score: 9.2, type: "国产", cat: "剧情", want: 110 },
+                { name: "731", box: 19.42, score: 8.5, type: "国产", cat: "历史", want: 95 },
+                { name: "浪浪山小妖怪", box: 17.17, score: 8.7, type: "国产", cat: "动画", want: 92 },
+                { name: "捕风追影", box: 12.66, score: 8.5, type: "国产", cat: "科幻", want: 78 },
+                { name: "封神第二部", box: 12.39, score: 7.8, type: "国产", cat: "奇幻", want: 85 },
+                { name: "熊出没·重启未来", box: 8.22, score: 7.5, type: "国产", cat: "动画", want: 72 },
+                { name: "长安的荔枝", box: 6.91, score: 7.9, type: "国产", cat: "剧情", want: 68 },
+                { name: "射雕英雄传", box: 6.9, score: 7.1, type: "国产", cat: "动作", want: 65 },
+                { name: "志愿军：浴血和平", box: 6.33, score: 8.2, type: "国产", cat: "战争", want: 58 },
+                { name: "侏罗纪世界：重生", box: 5.67, score: 7.3, type: "进口", cat: "科幻", want: 52 },
+                { name: "罗小黑战记2", box: 5.34, score: 9.0, type: "国产", cat: "动画", want: 85 },
+                { name: "F1：狂飙飞车", box: 4.49, score: 6.8, type: "进口", cat: "动作", want: 45 },
+                { name: "浪浪人生", box: 4.43, score: 8.3, type: "国产", cat: "剧情", want: 48 },
+                { name: "刺杀小说家2", box: 4.19, score: 7.6, type: "国产", cat: "悬疑", want: 42 },
+                { name: "误杀3", box: 3.98, score: 7.4, type: "国产", cat: "悬疑", want: 38 },
+                { name: "第二十条", box: 3.65, score: 8.1, type: "国产", cat: "剧情", want: 55 },
+                { name: "抓娃娃", box: 3.54, score: 7.0, type: "国产", cat: "喜剧", want: 35 },
+                { name: "热辣滚烫", box: 3.43, score: 7.5, type: "国产", cat: "喜剧", want: 40 }
+            ];
+
+            function getMedian(arr) {
+                const sorted = arr.slice().sort((a, b) => a - b);
+                const mid = Math.floor(sorted.length / 2);
+                return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+            }
+
+            const medianBox = getMedian(rawData.map(d => d.box));
+            const medianScore = getMedian(rawData.map(d => d.score));
+
+            const plotData = rawData.map(item => ({
+                ...item,
+                xVal: item.box - medianBox,
+                yVal: item.score - medianScore
+            }));
+
+            const domesticData = plotData.filter(d => d.type === '国产');
+            const importData = plotData.filter(d => d.type === '进口');
+
+            const option = {
+                backgroundColor: '#fff',
+                title: [
+                    {
+                        text: '2025 电影市场格局：谁是真正的"叫好又叫座"？',
+                        subtext: '坐标轴中心已修正为行业中位数(Box:' + medianBox + '亿, Score:' + medianScore + ') | 气泡大小:想看人数',
+                        left: 'center',
+                        top: 5,
+                        textStyle: { fontSize: 22, fontWeight: 'bold' },
+                        subtextStyle: { fontSize: 13, color: '#666' }
+                    },
+                    {
+                        text: '交互提示：拖动区域可缩放视图；标签已自动防遮挡优化',
+                        left: 'center',
+                        bottom: 10,
+                        textStyle: { fontSize: 12, color: '#999' }
+                    }
+                ],
+                graphic: [
+                    { type: 'text', left: '70%', top: '23%', style: { text: '名利双收区\n(双高)', fontSize: 40, fontWeight: 'bold', fill: 'rgba(0,0,0,0.04)' } },
+                    { type: 'text', left: '15%', top: '23%', style: { text: '口碑遗珠区\n(高分低收)', fontSize: 40, fontWeight: 'bold', fill: 'rgba(0,0,0,0.04)' } },
+                    { type: 'text', left: '15%', top: '68%', style: { text: '市场预警区\n(双低)', fontSize: 40, fontWeight: 'bold', fill: 'rgba(0,0,0,0.04)' } },
+                    { type: 'text', left: '70%', top: '68%', style: { text: '流量争议区\n(高收低分)', fontSize: 40, fontWeight: 'bold', fill: 'rgba(0,0,0,0.04)' } }
+                ],
+                tooltip: {
+                    padding: 12,
+                    backgroundColor: 'rgba(255,255,255,0.95)',
+                    borderWidth: 1, borderColor: '#eee',
+                    formatter: function (param) {
+                        const v = param.value;
+                        let q = '';
+                        if (v[0] >= 0 && v[1] >= 0) q = '🏆 名利双收 (双高)';
+                        else if (v[0] < 0 && v[1] >= 0) q = '💎 口碑遗珠 (分高)';
+                        else if (v[0] >= 0 && v[1] < 0) q = '🔥 流量争议 (卖座)';
+                        else q = '⚠️ 市场预警 (双低)';
+                        
+                        return `<div style="border-bottom:1px solid #eee;padding-bottom:5px;font-weight:bold;font-size:14px;">
+                                    ${v[5]} <span style="font-size:11px;color:#999;border:1px solid #ccc;padding:1px 3px;border-radius:3px;">${v[6]}</span>
+                                </div>
+                                <div style="line-height:22px;font-size:12px;color:#555;margin-top:5px;">
+                                    <div>📍 定位：<b>${q}</b></div>
+                                    <div>💰 票房：<b style="color:#EE6666">${v[3]}</b> 亿元</div>
+                                    <div>⭐ 评分：<b style="color:#FAC858">${v[4]}</b> 分</div>
+                                    <div>❤️ 想看：<b>${v[7]}</b> 万人</div>
+                                </div>`;
+                    }
+                },
+                grid: {
+                    left: '8%',
+                    right: '8%',
+                    bottom: '12%',
+                    top: '15%',
+                    containLabel: true
+                },
+                dataZoom: [
+                    { type: 'slider', xAxisIndex: 0, bottom: 35, height: 20, start: 0, end: 100 },
+                    { type: 'slider', yAxisIndex: 0, right: 10, width: 20, start: 0, end: 100 },
+                    { type: 'inside', xAxisIndex: 0 },
+                    { type: 'inside', yAxisIndex: 0 }
+                ],
+                xAxis: {
+                    name: '← 票房偏离度 (亿) →',
+                    nameLocation: 'middle',
+                    nameGap: 30,
+                    type: 'value',
+                    splitLine: { show: false },
+                    axisLine: { onZero: true, lineStyle: { color: '#666', width: 2 } },
+                    axisLabel: { color: '#888' }
+                },
+                yAxis: {
+                    name: '← 口碑偏离度 (分) →',
+                    nameLocation: 'middle',
+                    nameGap: 35,
+                    type: 'value',
+                    splitLine: { show: false },
+                    axisLine: { onZero: true, lineStyle: { color: '#666', width: 2 } },
+                    axisLabel: { color: '#888' }
+                },
+                series: [
+                    {
+                        type: 'scatter',
+                        markArea: {
+                            silent: true,
+                            itemStyle: { opacity: 0.05 },
+                            data: [
+                                [{ xAxis: 0, yAxis: 0, itemStyle: { color: '#EE6666' } }, { xAxis: 200, yAxis: 5 }],
+                                [{ xAxis: -100, yAxis: 0, itemStyle: { color: '#5470C6' } }, { xAxis: 0, yAxis: 5 }],
+                                [{ xAxis: -100, yAxis: -5, itemStyle: { color: '#ccc' } }, { xAxis: 0, yAxis: 0 }],
+                                [{ xAxis: 0, yAxis: -5, itemStyle: { color: '#FAC858' } }, { xAxis: 200, yAxis: 0 }]
+                            ]
+                        }
+                    },
+                    {
+                        name: '国产影片',
+                        type: 'scatter',
+                        data: domesticData.map(item => [item.xVal, item.yVal, item.want, item.box, item.score, item.name, item.cat, item.want]),
+                        symbolSize: function (val) { return Math.sqrt(val[2]) * 4 + 10; },
+                        itemStyle: {
+                            color: '#EE6666',
+                            shadowBlur: 10,
+                            shadowColor: 'rgba(238, 102, 102, 0.4)',
+                            opacity: 0.85,
+                            borderColor: '#fff',
+                            borderWidth: 1
+                        },
+                        label: {
+                            show: true,
+                            formatter: function (param) {
+                                return '{name|' + param.value[5] + '}\n{cat|' + param.value[6] + '}';
+                            },
+                            rich: {
+                                name: { fontSize: 11, fontWeight: 'bold', color: '#333', lineHeight: 14 },
+                                cat: { fontSize: 10, color: '#eee', backgroundColor: '#EE6666', borderRadius: 3, padding: [1,3], lineHeight: 12 }
+                            },
+                            position: 'top',
+                            minMargin: 5,
+                            layoutAnimation: true
+                        }
+                    },
+                    {
+                        name: '进口影片',
+                        type: 'scatter',
+                        data: importData.map(item => [item.xVal, item.yVal, item.want, item.box, item.score, item.name, item.cat, item.want]),
+                        symbolSize: function (val) { return Math.sqrt(val[2]) * 4 + 10; },
+                        itemStyle: {
+                            color: '#5470C6',
+                            shadowBlur: 10,
+                            shadowColor: 'rgba(84, 112, 198, 0.4)',
+                            opacity: 0.85,
+                            borderColor: '#fff',
+                            borderWidth: 1
+                        },
+                        label: {
+                            show: true,
+                            formatter: function (param) {
+                                return '{name|' + param.value[5] + '}\n{cat|' + param.value[6] + '}';
+                            },
+                            rich: {
+                                name: { fontSize: 11, fontWeight: 'bold', color: '#333', lineHeight: 14 },
+                                cat: { fontSize: 10, color: '#eee', backgroundColor: '#5470C6', borderRadius: 3, padding: [1,3], lineHeight: 12 }
+                            },
+                            position: 'top',
+                            minMargin: 5,
+                            layoutAnimation: true
+                        }
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表14: 出品方协同网络
+        function initChart14() {
+            const chartDom = document.getElementById('chart-company-network');
+            const myChart = echarts.init(chartDom);
+
+            const dataSet = [
+                { name: '光线传媒', share: 49.4, box: 255.94, work: '哪吒系列', impact: 9.8 },
+                { name: '万达影视', share: 8.3, box: 43.02, work: '唐探系列', impact: 8.0 },
+                { name: '博纳影业', share: 5.0, box: 25.75, work: '长津湖', impact: 8.5 },
+                { name: '阿里影业', share: 3.6, box: 18.5, work: '流浪地球系列', impact: 8.8 },
+                { name: '中影集团', share: 2.9, box: 15.2, work: '我和我的系列', impact: 9.2 },
+                { name: '华策影视', share: 2.5, box: 12.8, work: '刺杀小说家', impact: 7.5 },
+                { name: '猫眼微影', share: 2.4, box: 12.3, work: '你好李焕英', impact: 8.0 },
+                { name: '联瑞影业', share: 1.9, box: 9.8, work: '送你一朵小红花', impact: 7.5 },
+                { name: '华谊兄弟', share: 1.7, box: 8.9, work: '芳华', impact: 7.0 },
+                { name: '企鹅影视', share: 1.7, box: 8.7, work: '流浪地球2', impact: 8.3 },
+                { name: '欢瑞世纪', share: 1.4, box: 7.2, work: '古剑奇谭', impact: 7.0 },
+                { name: '北京文化', share: 1.3, box: 6.5, work: '战狼2', impact: 6.5 },
+                { name: '爱奇艺影业', share: 1.3, box: 6.9, work: '隐秘的角落', impact: 7.8 },
+                { name: '慈文传媒', share: 1.1, box: 5.8, work: '花千骨', impact: 6.8 },
+                { name: '唐人影视', share: 0.9, box: 4.5, work: '步步惊心', impact: 7.2 }
+            ];
+
+            const nodes = [];
+            const links = [];
+            const coopLinks = [
+                { source: '光线传媒', target: '阿里影业' }, 
+                { source: '光线传媒', target: '中影集团' },
+                { source: '博纳影业', target: '中影集团' }, 
+                { source: '万达影视', target: '博纳影业' },
+                { source: '企鹅影视', target: '爱奇艺影业' }
+            ];
+
+            dataSet.forEach((item) => {
+                nodes.push({
+                    name: item.name,
+                    symbolSize: Math.sqrt(item.share) * 20 + 35,
+                    itemStyle: {
+                        color: new echarts.graphic.RadialGradient(0.4, 0.3, 1, [
+                            { offset: 0, color: '#FF7875' }, { offset: 1, color: '#FF4D4F' }
+                        ]),
+                        shadowBlur: 25,
+                        shadowColor: 'rgba(255, 77, 79, 0.4)'
+                    },
+                    label: { 
+                        show: true, color: '#fff', textBorderColor: '#000', textBorderWidth: 1.5,
+                        fontSize: 12, fontWeight: 'bold', hideOverlap: true
+                    },
+                    detail: item
+                });
+
+                const workName = `📽️ ${item.work}`;
+                nodes.push({
+                    name: workName,
+                    symbolSize: 18,
+                    itemStyle: {
+                        color: new echarts.graphic.RadialGradient(0.4, 0.3, 1, [
+                            { offset: 0, color: '#69c0ff' }, { offset: 1, color: '#1890FF' }
+                        ])
+                    },
+                    label: { 
+                        show: true, position: 'bottom', color: '#333',
+                        backgroundColor: 'rgba(255,255,255,0.7)', padding: [2, 4], borderRadius: 4,
+                        hideOverlap: true
+                    }
+                });
+
+                links.push({
+                    source: item.name, target: workName,
+                    lineStyle: { type: 'dashed', color: '#bbb', width: 1.5, opacity: 0.4 }
+                });
+            });
+
+            coopLinks.forEach(link => {
+                links.push({ source: link.source, target: link.target, lineStyle: { width: 3, color: '#FF4D4F', opacity: 0.15 } });
+            });
+
+            const option = {
+                backgroundColor: '#FFFFFF',
+                title: { 
+                    text: '2025 出品方协同生态', 
+                    left: 'center', 
+                    top: '2%',
+                    textStyle: { fontSize: 24, fontWeight: 'bold' }
+                },
+                tooltip: {
+                    trigger: 'item',
+                    formatter: function(params) {
+                        if (params.dataType === 'node' && params.data.detail) {
+                            const d = params.data.detail;
+                            return `<b style="color:#FF4D4F">${d.name}</b><br/>份额: ${d.share}%`;
+                        }
+                        return params.name;
+                    }
+                },
+                series: [{
+                    type: 'graph',
+                    layout: 'force',
+                    top: '45%',
+                    bottom: '45%',
+                    left: '1%',
+                    right: '1%',
+                    force: {
+                        repulsion: 2800,
+                        gravity: 2.0,
+                        edgeLength: [80, 450],
+                        friction: 0.8
+                    },
+                    data: nodes,
+                    links: links,
+                    roam: true,
+                    draggable: true,
+                    labelLayout: { hideOverlap: true, moveOverlap: 'shiftY' },
+                    emphasis: { focus: 'adjacency', lineStyle: { width: 8, opacity: 1 } }
+                }]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 图表15: 2035电影强国目标追踪
+        function initChart15() {
+            const chartDom = document.getElementById('chart-2035-progress');
+            const myChart = echarts.init(chartDom);
+
+            const icons = {
+                "市场规模": 'path://M512 64a448 448 0 1 1-448 448 448 448 0 0 1 448-448m0-64A512 512 0 1 0 1024 512 512 512 0 0 0 512 0z m139.392 626.048a192.192 192.192 0 0 1-274.688 0l-44.544-44.544a32 32 0 0 1 45.248-45.248l44.544 44.544a128 128 0 0 0 184.192 0l44.544-44.544a32 32 0 0 1 45.248 45.248zM512 256a64 64 0 1 1-64 64 64 64 0 0 1 64-64z',
+                "国产片占比": 'path://M912 192H112c-26.5 0-48 21.5-48 48v544c0 26.5 21.5 48 48 48h800c26.5 0 48-21.5 48-48V240c0-26.5-21.5-48-48-48zM256 736H160V288h96v448z m192 0h-96V288h96v448z m192 0h-96V288h96v448z m192 0h-96V288h96v448z',
+                "精品力作": 'path://M832 128c0-35.3-28.7-64-64-64H256c-35.3 0-64 28.7-64 64v64c0 70.7 57.3 128 128 128v128c0 106 86 192 192 192v128h-128c-17.7 0-32 14.3-32 32v64h384v-64c0-17.7-14.3-32-32-32h-128v-128c106 0 192-86 192-192v-128c70.7 0 128-57.3 128-128v-64z',
+                "产业协同": 'path://M512 512m-128 0a128 128 0 1 0 256 0 128 128 0 1 0-256 0Z M846.5 613.4l-95.2-15.3c-11.2-40.2-28.6-77.1-51.1-109.9l52.6-81.8c12.2-18.9 9-43.9-7.3-59l-61.9-57.4c-16.7-15.5-42.3-15.1-58.5 0.9L557 348.6c-34.6-11.5-71.1-17.8-109-17.8s-74.4 6.3-109 17.8L271.4 291c-16.1-15.9-41.8-16.3-58.5-0.9l-61.9 57.4c-16.3 15.1-19.5 40.1-7.3 59l52.6 81.8c-22.4 32.8-39.8 69.7-51.1 109.9l-95.2 15.3c-22.3 3.6-38 22.8-38 45.3v84.3c0 22.5 15.7 41.7 38 45.3l95.2 15.3c11.2 40.2 28.6 77.1 51.1 109.9l-52.6 81.8c-12.2 18.9-9 43.9 7.3 59l61.9 57.4c16.7 15.5 42.3 15.1 58.5-0.9l67.6-57.6c34.6 11.5 71.1 17.8 109 17.8s74.4-6.3 109-17.8l67.6 57.6c16.1 15.9 41.8 16.3 58.5 0.9l61.9-57.4c16.3-15.1 19.5-40.1 7.3-59l-52.6-81.8c22.4-32.8 39.8-69.7 51.1-109.9l95.2-15.3c22.3-3.6 38-22.8 38-45.3v-84.3c0-22.5-15.7-41.7-38-45.3z',
+                "国际影响力": 'path://M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64z m0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z',
+                "公共服务": 'path://M512 64L128 448h128v448h256V576h192v320h256V448h128L512 64z',
+                "科技水平": 'path://M896 160H128c-17.7 0-32 14.3-32 32v640c0 17.7 14.3 32 32 32h768c17.7 0 32-14.3 32-32V192c0-17.7-14.3-32-32-32zM288 736h-64V288h64v448z m192 0h-64V288h64v448z m192 0h-64V288h64v448z m192 0h-64V288h64v448z',
+                "人才队伍": 'path://M512 512c141.4 0 256-114.6 256-256S653.4 0 512 0 256 114.6 256 256s114.6 256 256 256z m313.5 307.2c-4.5-125.4-108.1-224-233.5-224h-160c-125.4 0-229 98.6-233.5 224-0.4 10.5 8.2 19.2 18.7 19.2h589.6c10.5 0 19.1-8.7 18.7-19.2z',
+                "文化价值": 'path://M832 64H192c-35.3 0-64 28.7-64 64v768c0 35.3 28.7 64 64 64h640c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64zM256 256h512v64H256v-64z m0 192h512v64H256v-64z m0 192h512v64H256v-64z',
+                "品牌建设": 'path://M512 0L382.4 235.2 128 256l192 179.2-64 256L512 576l256 115.2-64-256 192-179.2-254.4-20.8L512 0z',
+                "创新能力": 'path://M512 64c-176.7 0-320 143.3-320 320 0 101.6 47.3 192.1 121.1 250.7v94.9c0 17.7 14.3 32 32 32h296c17.7 0 32-14.3 32-32v-94.9c73.8-58.6 121.1-149.1 121.1-250.7 0-176.7-143.3-320-320-320z',
+                "基础设施": 'path://M832 832V192c0-35.3-28.7-64-64-64H256c-35.3 0-64 28.7-64 64v640H128v64h768v-64h-64zM320 256h128v128H320V256z m0 256h128v128H320V512z m0 256h128v128H320V768z',
+                "政策支持": 'path://M512 64l-384 128v256c0 234.3 162.9 451.9 384 512 221.1-60.1 384-277.7 384-512V192L512 64z',
+                "市场环境": 'path://M832 192H192c-35.3 0-64 28.7-64 64v512c0 35.3 28.7 64 64 64h640c35.3 0 64-28.7 64-64V256c0-35.3-28.7-64-64-64z',
+                "国际话语权": 'path://M832 64H192C121.4 64 64 121.4 64 192v512c0 70.6 57.4 128 128 128h640c70.6 0 128-57.4 128-128V192c0-70.6-57.4-128-128-128zM320 608H160V320h160v288z'
+            };
+
+            const rawData2 = [
+                {dim: "市场规模", now: 64.8}, {dim: "国产片占比", now: 93.7}, {dim: "精品力作", now: 66.0},
+                {dim: "产业协同", now: 89.7}, {dim: "国际影响力", now: 41.7}, {dim: "公共服务", now: 94.2},
+                {dim: "科技水平", now: 82.6}, {dim: "人才队伍", now: 84.2}, {dim: "文化价值", now: 93.6},
+                {dim: "品牌建设", now: 82.3}, {dim: "创新能力", now: 88.3}, {dim: "基础设施", now: 94.3},
+                {dim: "政策支持", now: 97.8}, {dim: "市场环境", now: 85.1}, {dim: "国际话语权", now: 74.4}
+            ];
+
+            const dims = rawData2.map(d => d.dim);
+            const nowData = rawData2.map(d => d.now);
+
+            const option = {
+                backgroundColor: '#FFFFFF',
+                title: {
+                    text: '2035 电影强国目标多维度进度追踪',
+                    left: 'center',
+                    top: '2%',
+                    textStyle: { fontSize: 24, fontWeight: 'bold' }
+                },
+                grid: {
+                    left: '12%',
+                    right: '10%',
+                    bottom: '5%',
+                    top: '10%',
+                    containLabel: true
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: { type: 'none' },
+                    formatter: (params) => `${params[0].name}: ${params[0].value}%`
+                },
+                xAxis: { show: false, max: 100 },
+                yAxis: {
+                    type: 'category',
+                    data: dims,
+                    inverse: true,
+                    axisLine: { show: false },
+                    axisTick: { show: false },
+                    axisLabel: { fontSize: 13, fontWeight: 'bold', margin: 20 }
+                },
+                series: [
+                    {
+                        name: '2035目标背景',
+                        type: 'pictorialBar',
+                        symbol: (params) => icons[dims[params]],
+                        symbolRepeat: 'fixed',
+                        symbolMargin: '25%',
+                        symbolSize: 20,
+                        data: new Array(15).fill(100),
+                        itemStyle: { color: '#1890FF15' },
+                        z: 1
+                    },
+                    {
+                        name: '2025现状进度',
+                        type: 'pictorialBar',
+                        symbol: (params) => icons[dims[params]],
+                        symbolRepeat: 'fixed',
+                        symbolMargin: '25%',
+                        symbolSize: 20,
+                        symbolClip: true,
+                        data: nowData,
+                        itemStyle: { color: '#FF4D4F' },
+                        label: {
+                            show: true,
+                            position: 'right',
+                            formatter: '{c}%',
+                            fontSize: 14,
+                            fontWeight: 'bold',
+                            color: '#FF4D4F',
+                            offset: [10, 0]
+                        },
+                        z: 2
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+            window.addEventListener('resize', myChart.resize);
+        }
+
+        // 延迟初始化所有图表
+        setTimeout(() => {
+            initChart1();
+            initChart2();
+            initChart3();
+            initChart4();
+            initChart5();
+            initChart6();
+            initChart7();
+            initChart8();
+            initChart9();
+            initChart10();
+            initChart11();
+            initChart12();
+            initChart13();
+            initChart14();
+            initChart15();
+        }, 500);
+    </script>
+</body>
+</html>
+    </script>
+</b
